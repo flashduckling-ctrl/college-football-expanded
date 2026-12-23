@@ -1,1 +1,106 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gridiron '26">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0d1117">
+  <title>Gridiron Legacy '26</title>
+
+  <!-- Google Fonts for retro arcade scoreboard typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Top Retro Scoreboard -->
+    <header id="scoreboard" aria-label="Game Scoreboard">
+      <div class="sb-team sb-home">
+        <span id="home-poss-indicator" class="poss-dot" aria-hidden="true"></span>
+        <span id="home-abbr" class="team-abbr">HOME</span>
+        <span id="home-score" class="team-score">0</span>
+      </div>
+
+      <div class="sb-center">
+        <div class="sb-row">
+          <span id="quarter-display">Q1</span>
+          <span id="clock-display">2:00</span>
+        </div>
+        <div class="sb-row sb-down-info">
+          <span id="down-distance">1ST &amp; 10</span>
+          <span id="ball-spot">OWN 25</span>
+        </div>
+      </div>
+
+      <div class="sb-team sb-away">
+        <span id="away-score" class="team-score">0</span>
+        <span id="away-abbr" class="team-abbr">AWAY</span>
+        <span id="away-poss-indicator" class="poss-dot" aria-hidden="true"></span>
+      </div>
+
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle Sound">🔊</button>
+    </header>
+
+    <!-- Main Field Canvas Container -->
+    <main id="canvas-wrapper">
+      <canvas id="game-canvas" width="900" height="480" aria-label="Football Field"></canvas>
+
+      <!-- On-field Callout Banner (Touchdown, First Down, Turnover, etc.) -->
+      <div id="banner-overlay" class="overlay hidden" role="status" aria-live="polite">
+        <h2 id="banner-title">TOUCHDOWN!</h2>
+        <p id="banner-subtitle"></p>
+      </div>
+
+      <!-- Title / Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="modal-card">
+          <h1 class="game-title">GRIDIRON<br>LEGACY '26</h1>
+          <p class="subtitle">Retro College Football</p>
+          <div class="button-group">
+            <button id="start-game-btn" class="primary-btn" type="button">KICKOFF</button>
+          </div>
+          <p class="hint-text">Offense: Drag to run or pull back to pass<br>Defense: Drag to steer &amp; tackle</p>
+        </div>
+      </div>
+
+      <!-- Play Calling Drawer -->
+      <div id="playcall-overlay" class="playcall-bar hidden">
+        <div class="playcall-header">
+          <span id="playcall-role">OFFENSE</span>
+          <span id="playcall-situation">1ST &amp; 10</span>
+        </div>
+        <div id="playcall-buttons" class="playcall-buttons"></div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="modal-card">
+          <h2 id="gameover-title">FINAL</h2>
+          <p id="gameover-score" class="final-score">HOME 0 - 0 AWAY</p>
+          <button id="restart-game-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Touch Hints / Quick Actions -->
+    <footer id="hud-footer">
+      <span id="control-hint">Ready for kickoff</span>
+      <button id="pause-btn" class="small-btn" type="button">PAUSE</button>
+    </footer>
+  </div>
+
+  <!-- JavaScript Modules (Loaded in dependency order) -->
+  <script src="js/config.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/renderer.js" defer></script>
+  <script src="js/engine.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
